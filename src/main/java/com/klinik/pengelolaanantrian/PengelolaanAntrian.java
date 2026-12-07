@@ -11,6 +11,6 @@ package com.klinik.pengelolaanantrian;
 public class PengelolaanAntrian {
 
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        com.klinik.Main.main(args);
     }
 }
