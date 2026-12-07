@@ -12,7 +12,10 @@ import com.klinik.model.Poli;
 import com.klinik.util.Session;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
-import java.awt.GridLayout;
+import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.sql.SQLException;
@@ -21,6 +24,7 @@ import java.util.List;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -76,7 +80,10 @@ public class AntreanFrame extends JFrame {
     JPanel queuePanel = createQueuePanel();
     JSplitPane splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, formPanel, queuePanel);
     splitPane.setResizeWeight(0.35);
-    add(splitPane, BorderLayout.CENTER);
+
+    JPanel contentPanel = UiStyle.createContentPanel();
+    contentPanel.add(splitPane, BorderLayout.CENTER);
+    setContentPane(contentPanel);
 
     poliCombo.addActionListener(event -> loadDokter());
     loadPoli();
@@ -84,36 +91,66 @@ public class AntreanFrame extends JFrame {
   }
 
   private JPanel createFormPanel() {
-    JPanel panel = new JPanel(new GridLayout(0, 2, 8, 8));
-    panel.setBorder(BorderFactory.createTitledBorder("Pendaftaran Pasien"));
+    JPanel panel = new JPanel(new GridBagLayout());
+    panel.setBorder(BorderFactory.createCompoundBorder(
+        BorderFactory.createTitledBorder("Pendaftaran Pasien"),
+        BorderFactory.createEmptyBorder(8, 10, 10, 10)
+    ));
 
-    panel.add(new JLabel("Nama"));
-    panel.add(namaField);
-    panel.add(new JLabel("Umur"));
-    panel.add(umurField);
-    panel.add(new JLabel("Jenis Kelamin"));
-    panel.add(genderCombo);
-    panel.add(new JLabel("No. Telepon"));
-    panel.add(teleponField);
-    panel.add(new JLabel("Alamat"));
-    panel.add(alamatField);
-    panel.add(new JLabel("Poli Tujuan"));
-    panel.add(poliCombo);
-    panel.add(new JLabel("Dokter"));
-    panel.add(dokterCombo);
+    UiStyle.addInputPadding(namaField);
+    UiStyle.addInputPadding(umurField);
+    UiStyle.addInputPadding(genderCombo);
+    UiStyle.addInputPadding(teleponField);
+    UiStyle.addInputPadding(alamatField);
+    UiStyle.addInputPadding(poliCombo);
+    UiStyle.addInputPadding(dokterCombo);
+
+    addFormRow(panel, "Nama", namaField, 0);
+    addFormRow(panel, "Umur", umurField, 1);
+    addFormRow(panel, "Jenis Kelamin", genderCombo, 2);
+    addFormRow(panel, "No. Telepon", teleponField, 3);
+    addFormRow(panel, "Alamat", alamatField, 4);
+    addFormRow(panel, "Poli Tujuan", poliCombo, 5);
+    addFormRow(panel, "Dokter", dokterCombo, 6);
 
     JButton saveButton = new JButton("Simpan dan Ambil Antrean");
-    panel.add(new JLabel());
-    panel.add(saveButton);
+    UiStyle.setButtonMargin(saveButton);
+    GridBagConstraints buttonConstraints = new GridBagConstraints();
+    buttonConstraints.gridx = 1;
+    buttonConstraints.gridy = 7;
+    buttonConstraints.anchor = GridBagConstraints.LINE_END;
+    buttonConstraints.insets = new Insets(12, 4, 4, 4);
+    panel.add(saveButton, buttonConstraints);
     saveButton.addActionListener(event -> savePatientAndQueue());
     return panel;
   }
 
+  private void addFormRow(JPanel panel, String label, JComponent input, int row) {
+    GridBagConstraints labelConstraints = new GridBagConstraints();
+    labelConstraints.gridx = 0;
+    labelConstraints.gridy = row;
+    labelConstraints.anchor = GridBagConstraints.LINE_START;
+    labelConstraints.insets = new Insets(6, 4, 6, 10);
+    panel.add(new JLabel(label), labelConstraints);
+
+    GridBagConstraints inputConstraints = new GridBagConstraints();
+    inputConstraints.gridx = 1;
+    inputConstraints.gridy = row;
+    inputConstraints.weightx = 1;
+    inputConstraints.fill = GridBagConstraints.HORIZONTAL;
+    inputConstraints.insets = new Insets(4, 4, 4, 4);
+    panel.add(input, inputConstraints);
+  }
+
   private JPanel createQueuePanel() {
     JPanel panel = new JPanel(new BorderLayout(8, 8));
-    panel.setBorder(BorderFactory.createTitledBorder("Daftar Antrean Hari Ini"));
+    panel.setBorder(BorderFactory.createCompoundBorder(
+        BorderFactory.createTitledBorder("Daftar Antrean Hari Ini"),
+        BorderFactory.createEmptyBorder(8, 8, 8, 8)
+    ));
 
     antreanTable.setAutoCreateRowSorter(true);
+    UiStyle.styleTable(antreanTable);
     antreanTable.getColumnModel().getColumn(0).setMinWidth(0);
     antreanTable.getColumnModel().getColumn(0).setMaxWidth(0);
     antreanTable.getColumnModel().getColumn(0).setPreferredWidth(0);
@@ -123,7 +160,11 @@ public class AntreanFrame extends JFrame {
     JButton calledButton = new JButton("Tandai Dipanggil");
     JButton doneButton = new JButton("Tandai Selesai");
     JButton printButton = new JButton("Cetak Bukti");
-    JPanel buttons = new JPanel();
+    UiStyle.setButtonMargin(refreshButton);
+    UiStyle.setButtonMargin(calledButton);
+    UiStyle.setButtonMargin(doneButton);
+    UiStyle.setButtonMargin(printButton);
+    JPanel buttons = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 4));
     buttons.add(refreshButton);
     buttons.add(calledButton);
     buttons.add(doneButton);

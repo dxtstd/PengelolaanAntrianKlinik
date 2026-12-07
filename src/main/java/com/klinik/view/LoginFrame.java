@@ -4,8 +4,12 @@ import com.klinik.dao.PetugasDAO;
 import com.klinik.model.Petugas;
 import com.klinik.util.Session;
 import java.awt.BorderLayout;
-import java.awt.GridLayout;
+import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
 import java.sql.SQLException;
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -23,30 +27,60 @@ public class LoginFrame extends JFrame {
   public LoginFrame() {
     setTitle("Login - Antrean Klinik");
     setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-    setSize(380, 220);
+    setSize(420, 270);
     setLocationRelativeTo(null);
-    setLayout(new BorderLayout(12, 12));
 
     JLabel title = new JLabel("Aplikasi Pengelolaan Antrean Klinik", SwingConstants.CENTER);
-    add(title, BorderLayout.NORTH);
+    title.setBorder(BorderFactory.createEmptyBorder(4, 4, 8, 4));
 
-    JPanel form = new JPanel(new GridLayout(2, 2, 8, 8));
-    form.add(new JLabel("Username"));
-    form.add(usernameField);
-    form.add(new JLabel("Password"));
-    form.add(passwordField);
-    add(form, BorderLayout.CENTER);
+    UiStyle.addInputPadding(usernameField);
+    UiStyle.addInputPadding(passwordField);
+    JPanel form = createFormPanel();
 
     JButton loginButton = new JButton("Login");
     JButton exitButton = new JButton("Keluar");
-    JPanel buttons = new JPanel();
+    UiStyle.setButtonMargin(loginButton);
+    UiStyle.setButtonMargin(exitButton);
+    JPanel buttons = new JPanel(new FlowLayout(FlowLayout.CENTER, 8, 4));
     buttons.add(loginButton);
     buttons.add(exitButton);
-    add(buttons, BorderLayout.SOUTH);
+
+    JPanel content = UiStyle.createContentPanel();
+    content.add(title, BorderLayout.NORTH);
+    content.add(form, BorderLayout.CENTER);
+    content.add(buttons, BorderLayout.SOUTH);
+    setContentPane(content);
 
     loginButton.addActionListener(event -> login());
     passwordField.addActionListener(event -> login());
     exitButton.addActionListener(event -> System.exit(0));
+    getRootPane().setDefaultButton(loginButton);
+  }
+
+  private JPanel createFormPanel() {
+    JPanel form = new JPanel(new GridBagLayout());
+    GridBagConstraints labelConstraints = new GridBagConstraints();
+    labelConstraints.gridx = 0;
+    labelConstraints.anchor = GridBagConstraints.LINE_START;
+    labelConstraints.insets = new Insets(7, 4, 7, 12);
+
+    GridBagConstraints inputConstraints = new GridBagConstraints();
+    inputConstraints.gridx = 1;
+    inputConstraints.weightx = 1;
+    inputConstraints.fill = GridBagConstraints.HORIZONTAL;
+    inputConstraints.insets = new Insets(5, 4, 5, 4);
+
+    labelConstraints.gridy = 0;
+    inputConstraints.gridy = 0;
+    form.add(new JLabel("Username"), labelConstraints);
+    form.add(usernameField, inputConstraints);
+
+    labelConstraints.gridy = 1;
+    inputConstraints.gridy = 1;
+    form.add(new JLabel("Password"), labelConstraints);
+    form.add(passwordField, inputConstraints);
+
+    return form;
   }
 
   private void login() {

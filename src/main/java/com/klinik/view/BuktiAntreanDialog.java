@@ -7,6 +7,7 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.print.PrinterException;
 import javax.swing.JButton;
+import javax.swing.BorderFactory;
 import javax.swing.JDialog;
 import javax.swing.JEditorPane;
 import javax.swing.JOptionPane;
@@ -20,21 +21,27 @@ public class BuktiAntreanDialog extends JDialog {
     super(javax.swing.SwingUtilities.getWindowAncestor(parent), "Bukti Antrean");
     setModal(true);
     setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-    setLayout(new BorderLayout(8, 8));
     setSize(new Dimension(380, 420));
     setLocationRelativeTo(parent);
 
     ticketPane.setContentType("text/html");
     ticketPane.setEditable(false);
     ticketPane.setText(createTicketHtml(antrean));
-    add(new JScrollPane(ticketPane), BorderLayout.CENTER);
+    JScrollPane ticketScrollPane = new JScrollPane(ticketPane);
+    ticketScrollPane.setBorder(BorderFactory.createEmptyBorder());
 
     JButton printButton = new JButton("Cetak");
     JButton closeButton = new JButton("Tutup");
-    JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+    UiStyle.setButtonMargin(printButton);
+    UiStyle.setButtonMargin(closeButton);
+    JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 4));
     buttons.add(printButton);
     buttons.add(closeButton);
-    add(buttons, BorderLayout.SOUTH);
+
+    JPanel content = UiStyle.createContentPanel();
+    content.add(ticketScrollPane, BorderLayout.CENTER);
+    content.add(buttons, BorderLayout.SOUTH);
+    setContentPane(content);
 
     printButton.addActionListener(event -> printTicket());
     closeButton.addActionListener(event -> dispose());

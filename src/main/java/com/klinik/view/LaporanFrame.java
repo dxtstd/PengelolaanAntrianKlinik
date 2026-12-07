@@ -53,18 +53,22 @@ public class LaporanFrame extends JFrame {
       }
     });
 
-    add(createFilterPanel(), BorderLayout.NORTH);
+    JPanel content = UiStyle.createContentPanel();
+    content.add(createFilterPanel(), BorderLayout.NORTH);
     reportTable.setAutoCreateRowSorter(true);
+    UiStyle.styleTable(reportTable);
     reportTable.getColumnModel().getColumn(0).setMinWidth(0);
     reportTable.getColumnModel().getColumn(0).setMaxWidth(0);
     reportTable.getColumnModel().getColumn(0).setPreferredWidth(0);
     reportTable.setBorder(BorderFactory.createEmptyBorder(4, 4, 4, 4));
-    add(new JScrollPane(reportTable), BorderLayout.CENTER);
+    content.add(new JScrollPane(reportTable), BorderLayout.CENTER);
 
     JButton printButton = new JButton("Cetak Laporan");
-    JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+    UiStyle.setButtonMargin(printButton);
+    JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 4));
     bottomPanel.add(printButton);
-    add(bottomPanel, BorderLayout.SOUTH);
+    content.add(bottomPanel, BorderLayout.SOUTH);
+    setContentPane(content);
     printButton.addActionListener(event -> printReport());
 
     loadPoli();
@@ -72,13 +76,20 @@ public class LaporanFrame extends JFrame {
   }
 
   private JPanel createFilterPanel() {
-    JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+    JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 6));
+    panel.setBorder(BorderFactory.createCompoundBorder(
+        BorderFactory.createTitledBorder("Filter Laporan"),
+        BorderFactory.createEmptyBorder(4, 6, 4, 6)
+    ));
+    UiStyle.addInputPadding(dateField);
+    UiStyle.addInputPadding(poliCombo);
     panel.add(new JLabel("Tanggal (yyyy-MM-dd, kosong = semua):"));
     panel.add(dateField);
     panel.add(new JLabel("Poli:"));
     panel.add(poliCombo);
 
     JButton filterButton = new JButton("Tampilkan");
+    UiStyle.setButtonMargin(filterButton);
     panel.add(filterButton);
     filterButton.addActionListener(event -> loadReport());
     dateField.addActionListener(event -> loadReport());

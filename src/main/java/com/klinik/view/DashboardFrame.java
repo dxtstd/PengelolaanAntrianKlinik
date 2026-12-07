@@ -4,8 +4,12 @@ import com.klinik.dao.AntreanDAO;
 import com.klinik.model.Petugas;
 import com.klinik.util.Session;
 import java.awt.BorderLayout;
-import java.awt.GridLayout;
+import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
 import java.sql.SQLException;
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -24,27 +28,46 @@ public class DashboardFrame extends JFrame {
 
     setTitle("Dashboard - Antrean Klinik");
     setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-    setSize(520, 300);
+    setSize(560, 340);
     setLocationRelativeTo(null);
-    setLayout(new BorderLayout(12, 12));
 
     JLabel welcomeLabel = new JLabel(
         "Selamat datang, " + petugas.getNamaPetugas(),
         SwingConstants.CENTER
     );
-    add(welcomeLabel, BorderLayout.NORTH);
+    welcomeLabel.setBorder(BorderFactory.createEmptyBorder(4, 4, 8, 4));
+    queueCountLabel.setBorder(BorderFactory.createCompoundBorder(
+        BorderFactory.createTitledBorder("Ringkasan"),
+        BorderFactory.createEmptyBorder(10, 8, 10, 8)
+    ));
 
-    JPanel center = new JPanel(new GridLayout(3, 1, 8, 8));
-    center.add(queueCountLabel);
+    JPanel center = new JPanel(new GridBagLayout());
+    GridBagConstraints constraints = new GridBagConstraints();
+    constraints.gridx = 0;
+    constraints.anchor = GridBagConstraints.CENTER;
+    constraints.insets = new Insets(6, 4, 6, 4);
+    constraints.gridy = 0;
+    center.add(queueCountLabel, constraints);
 
     JButton antreanButton = new JButton("Pendaftaran dan Antrean");
     JButton laporanButton = new JButton("Laporan Riwayat Selesai");
-    center.add(antreanButton);
-    center.add(laporanButton);
-    add(center, BorderLayout.CENTER);
-
     JButton logoutButton = new JButton("Logout");
-    add(logoutButton, BorderLayout.SOUTH);
+    UiStyle.setButtonMargin(antreanButton);
+    UiStyle.setButtonMargin(laporanButton);
+    UiStyle.setButtonMargin(logoutButton);
+    constraints.gridy = 1;
+    center.add(antreanButton, constraints);
+    constraints.gridy = 2;
+    center.add(laporanButton, constraints);
+
+    JPanel footer = new JPanel(new FlowLayout(FlowLayout.RIGHT, 4, 2));
+    footer.add(logoutButton);
+
+    JPanel content = UiStyle.createContentPanel();
+    content.add(welcomeLabel, BorderLayout.NORTH);
+    content.add(center, BorderLayout.CENTER);
+    content.add(footer, BorderLayout.SOUTH);
+    setContentPane(content);
 
     antreanButton.addActionListener(event -> openAntrean());
     laporanButton.addActionListener(event -> openLaporan());
