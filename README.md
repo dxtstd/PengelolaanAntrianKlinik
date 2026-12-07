@@ -6,13 +6,20 @@ menggunakan MySQL dan JDBC.
 ## Persiapan database
 
 1. Pastikan MySQL Server berjalan.
-2. Jalankan file `db_antrean_klinik.sql` melalui MySQL Workbench atau klien MySQL.
-3. Secara default aplikasi memakai URL `jdbc:mysql://localhost:3306/db_antrean_klinik`,
-   username `root`, dan password kosong.
-4. Jika konfigurasi MySQL berbeda, atur environment variable sebelum membuka IDE:
+2. Jalankan `db_antrean_klinik.sql` melalui MySQL Workbench atau klien MySQL.
+3. (Disarankan) Ganti password contoh di `db_user_antrean_klinik.sql`, lalu jalankan
+   skrip tersebut sebagai user administrator MySQL.
+   `CREATE USER IF NOT EXISTS` tidak mengubah password jika user sudah ada; untuk
+   menggantinya, jalankan `ALTER USER 'klinik_app'@'%' IDENTIFIED BY 'password-baru';`.
+4. Atur environment variable sebelum membuka IDE agar aplikasi menggunakan user
+   database tersebut:
+   - `DB_USERNAME=klinik_app`
+   - `DB_PASSWORD` (password yang ditetapkan pada skrip user)
+5. Jika konfigurasi alamat server berbeda, atur environment variable:
    - `DB_URL` (opsional; default URL sudah mengarah ke `db_antrean_klinik`)
-   - `DB_USERNAME`
-   - `DB_PASSWORD`
+
+Jika environment variable tidak diatur, aplikasi memakai URL dan kredensial default
+yang tertulis di `DatabaseConnection.java`.
 
 Data login awal:
 
