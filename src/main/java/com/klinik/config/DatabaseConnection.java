@@ -6,7 +6,8 @@ import java.sql.SQLException;
 
 public final class DatabaseConnection {
   private static final String DEFAULT_URL =
-      "jdbc:mysql://172.21.1.5:23306/db_antrean_klinik?useSSL=false&serverTimezone=Asia/Jakarta";
+      "jdbc:mysql://172.21.1.5:23306/db_antrean_klinik"
+          + "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Jakarta";
 
   private DatabaseConnection() {
   }
